@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PhysioFit Mysore | Dr. Divya Agrawal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+:root{
+  --teal:#0d9488;
+  --teal-light:#14b8a6;
+  --teal-dim:#0f766e;
+  --teal-pale:#ccfbf1;
+  --bg:#f8fffe;
+  --bg2:#f0fdfa;
+  --dark:#0f2027;
+  --dark2:#1a3340;
+  --text:#374151;
+  --text-light:#6b7280;
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--teal-light);border-radius:3px;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 60px;height:68px;
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(13,148,136,0.1);
+  transition:all 0.3s;
+}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:#fff;
+  box-shadow:0 4px 14px rgba(13,148,136,0.3);
+}
+.nav-brand-text{font-family:'DM Serif Display',serif;font-size:20px;color:var(--dark);letter-spacing:-0.01em;}
+.nav-brand-text span{color:var(--teal);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{color:var(--text-light);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--teal);}
+.nav-cta{
+  background:var(--teal);color:#fff;border:none;
+  padding:10px 22px;border-radius:50px;cursor:pointer;
+  font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;
+  text-decoration:none;display:inline-block;
+  box-shadow:0 4px 14px rgba(13,148,136,0.3);
+  transition:all 0.2s;
+}
+.nav-cta:hover{background:var(--teal-dim);transform:translateY(-1px);box-shadow:0 6px 20px rgba(13,148,136,0.4);}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f2027 0%,#1a3a3a 50%,#0d3030 100%);
+  display:flex;align-items:center;
+  padding:100px 60px 60px;
+  position:relative;overflow:hidden;
+}
+.hero-bg-circles{position:absolute;inset:0;pointer-events:none;}
+.hero-circle{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle,rgba(20,184,166,0.15),transparent 70%);
+}
+.hero-circle-1{width:600px;height:600px;top:-100px;right:-100px;}
+.hero-circle-2{width:400px;height:400px;bottom:-100px;left:20%;}
+.hero-pattern{
+  position:absolute;inset:0;opacity:0.03;
+  background-image:radial-gradient(circle,#14b8a6 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(20,184,166,0.15);border:1px solid rgba(20,184,166,0.3);
+  border-radius:50px;padding:6px 16px;margin-bottom:24px;
+  font-size:12px;color:var(--teal-light);font-weight:600;letter-spacing:0.05em;
+  text-transform:uppercase;
+}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--teal-light);animation:blink 2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(40px,5vw,64px);
+  color:#fff;line-height:1.1;
+  letter-spacing:-0.02em;margin-bottom:20px;
+}
+.hero h1 em{color:var(--teal-light);font-style:italic;}
+.hero-sub{
+  font-size:18px;color:rgba(255,255,255,0.6);
+  line-height:1.65;margin-bottom:36px;
+  font-weight:300;max-width:480px;
+}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;}
+.btn-teal{
+  background:var(--teal);color:#fff;border:none;
+  padding:14px 30px;border-radius:50px;cursor:pointer;
+  font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;
+  text-decoration:none;display:inline-block;
+  box-shadow:0 6px 20px rgba(13,148,136,0.4);
+  transition:all 0.25s;
+}
+.btn-teal:hover{background:var(--teal-dim);transform:translateY(-2px);}
+.btn-outline-white{
+  background:transparent;color:#fff;
+  border:1.5px solid rgba(255,255,255,0.25);
+  padding:14px 30px;border-radius:50px;cursor:pointer;
+  font-size:15px;font-weight:500;font-family:'DM Sans',sans-serif;
+  text-decoration:none;display:inline-block;
+  transition:all 0.25s;
+}
+.btn-outline-white:hover{border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.06);}
+.hero-stats{display:flex;gap:36px;}
+.h-stat-num{font-family:'DM Serif Display',serif;font-size:32px;color:#fff;line-height:1;}
+.h-stat-label{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;font-weight:400;}
+.h-stat-div{width:1px;background:rgba(255,255,255,0.1);align-self:stretch;}
+
+/* Hero card */
+.hero-card{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:28px;padding:36px;
+  position:relative;overflow:hidden;
+}
+.hero-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--teal-light),#a7f3d0);
+}
+.dr-avatar{
+  width:100px;height:100px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;margin-bottom:16px;
+  border:3px solid rgba(255,255,255,0.15);
+  box-shadow:0 0 40px rgba(20,184,166,0.3);
+}
+.dr-name{font-family:'DM Serif Display',serif;font-size:26px;color:#fff;margin-bottom:4px;}
+.dr-title{font-size:13px;color:var(--teal-light);font-weight:500;margin-bottom:20px;}
+.dr-divider{height:1px;background:rgba(255,255,255,0.08);margin-bottom:20px;}
+.dr-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(20,184,166,0.12);border:1px solid rgba(20,184,166,0.2);
+  border-radius:8px;padding:8px 14px;margin-bottom:10px;
+  font-size:13px;color:rgba(255,255,255,0.8);width:100%;
+}
+.dr-badge-icon{font-size:16px;}
+.hero-availability{
+  display:flex;align-items:center;gap:8px;margin-top:20px;
+  padding:12px 16px;background:rgba(52,211,153,0.1);
+  border:1px solid rgba(52,211,153,0.2);border-radius:10px;
+}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:blink 2s ease infinite;}
+.avail-text{font-size:13px;color:rgba(255,255,255,0.7);}
+.avail-text strong{color:#34d399;}
+
+/* MARQUEE */
+.marquee-strip{
+  background:var(--teal);padding:14px 0;overflow:hidden;white-space:nowrap;
+}
+.marquee-inner{display:inline-flex;gap:60px;animation:marquee 25s linear infinite;}
+.marquee-inner span{font-size:13px;color:rgba(255,255,255,0.85);font-weight:500;letter-spacing:0.03em;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:100px 60px;}
+.section-center{text-align:center;}
+.tag-sm{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--teal);
+  margin-bottom:12px;
+}
+.tag-sm::before,.tag-sm::after{content:'';width:20px;height:1.5px;background:var(--teal);opacity:0.4;}
+h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(32px,4vw,52px);
+  color:var(--dark);line-height:1.15;
+  letter-spacing:-0.02em;
+}
+h2 em{color:var(--teal);font-style:italic;}
+.section-sub{font-size:17px;color:var(--text-light);line-height:1.65;max-width:560px;margin:0 auto;}
+
+/* ABOUT */
+.about{background:var(--bg);}
+.about-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.about-img{
+  position:relative;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  border-radius:28px;aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;
+  font-size:120px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(13,148,136,0.25);
+}
+.about-img::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,0,0,0.1),transparent);
+}
+.about-exp-badge{
+  position:absolute;bottom:-16px;right:-16px;
+  background:#fff;border-radius:16px;padding:16px 20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.12);
+  text-align:center;border:1px solid rgba(13,148,136,0.1);
+}
+.exp-num{font-family:'DM Serif Display',serif;font-size:36px;color:var(--teal);line-height:1;}
+.exp-label{font-size:11px;color:var(--text-light);margin-top:2px;font-weight:500;}
+.about-text .tag-sm{justify-content:flex-start;}
+.about-text .tag-sm::before{display:none;}
+.about-text p{font-size:16px;line-height:1.75;color:var(--text-light);margin-bottom:16px;}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;}
+.highlight-item{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:14px;border-radius:12px;
+  background:#fff;border:1px solid rgba(13,148,136,0.08);
+  transition:all 0.3s;
+}
+.highlight-item:hover{border-color:rgba(13,148,136,0.25);transform:translateY(-2px);box-shadow:0 8px 24px rgba(13,148,136,0.08);}
+.hi-icon{font-size:20px;flex-shrink:0;}
+.hi-text{font-size:13px;color:var(--text);font-weight:500;}
+
+/* SERVICES */
+.services{background:#fff;}
+.services-header{text-align:center;margin-bottom:60px;}
+.services-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.service-card{
+  background:var(--bg);border:1px solid rgba(13,148,136,0.08);
+  border-radius:20px;padding:32px;
+  transition:all 0.35s;position:relative;overflow:hidden;cursor:default;
+}
+.service-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--teal-light));
+  transform:scaleX(0);transition:transform 0.35s;transform-origin:left;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(13,148,136,0.12);border-color:rgba(13,148,136,0.2);}
+.service-card:hover::after{transform:scaleX(1);}
+.service-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(13,148,136,0.1),rgba(20,184,166,0.15));
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:18px;
+  border:1px solid rgba(13,148,136,0.1);
+}
+.service-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--dark);margin-bottom:10px;}
+.service-desc{font-size:14px;color:var(--text-light);line-height:1.65;}
+
+/* CONDITIONS */
+.conditions{background:var(--bg);}
+.conditions-header{text-align:center;margin-bottom:60px;}
+.conditions-grid{
+  max-width:1000px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+.condition-chip{
+  background:#fff;border:1px solid rgba(13,148,136,0.1);
+  border-radius:12px;padding:14px 16px;text-align:center;
+  transition:all 0.25s;cursor:default;
+}
+.condition-chip:hover{background:var(--teal);border-color:var(--teal);transform:scale(1.03);}
+.condition-chip:hover .chip-icon,.condition-chip:hover .chip-text{color:#fff !important;}
+.chip-icon{font-size:22px;margin-bottom:6px;display:block;}
+.chip-text{font-size:13px;color:var(--text);font-weight:500;}
+
+/* WHY CHOOSE */
+.why{background:#fff;}
+.why-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.why-text{order:2;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.why-card{
+  background:var(--bg);border:1px solid rgba(13,148,136,0.08);
+  border-radius:16px;padding:24px;
+  transition:all 0.3s;
+}
+.why-card:hover{border-color:var(--teal);box-shadow:0 8px 24px rgba(13,148,136,0.1);}
+.why-icon{font-size:28px;margin-bottom:10px;display:block;}
+.why-title{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:4px;}
+.why-desc{font-size:13px;color:var(--text-light);line-height:1.5;}
+.why-big-num{
+  font-family:'DM Serif Display',serif;
+  font-size:72px;color:var(--teal);line-height:1;
+  margin-bottom:8px;
+}
+
+/* TESTIMONIALS */
+.testimonials{background:linear-gradient(135deg,#0f2027,#1a3a3a);}
+.testimonials-header{text-align:center;margin-bottom:60px;}
+.testimonials-header h2{color:#fff;}
+.testimonials-header .tag-sm{color:var(--teal-light);}
+.testimonials-header .tag-sm::before,.testimonials-header .tag-sm::after{background:var(--teal-light);}
+.testi-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.testi-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px;padding:28px;
+  transition:all 0.3s;
+}
+.testi-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-4px);}
+.testi-stars{color:var(--teal-light);font-size:13px;letter-spacing:2px;margin-bottom:14px;}
+.testi-text{font-size:15px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:22px;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-av{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.testi-name{font-size:14px;font-weight:600;color:#fff;}
+.testi-cond{font-size:12px;color:var(--teal-light);margin-top:2px;}
+
+/* APPOINTMENT */
+.appointment{background:var(--bg);}
+.appt-inner{
+  max-width:1000px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1.4fr;gap:70px;align-items:start;
+}
+.appt-info h2{margin-bottom:16px;}
+.appt-info p{font-size:16px;color:var(--text-light);line-height:1.7;margin-bottom:28px;}
+.contact-box{
+  background:#fff;border:1px solid rgba(13,148,136,0.08);
+  border-radius:16px;padding:20px;margin-bottom:12px;
+  display:flex;gap:14px;align-items:center;
+  transition:all 0.2s;
+}
+.contact-box:hover{border-color:var(--teal);box-shadow:0 4px 16px rgba(13,148,136,0.08);}
+.cbox-icon{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(13,148,136,0.1),rgba(20,184,166,0.15));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;border:1px solid rgba(13,148,136,0.1);
+}
+.cbox-label{font-size:11px;color:var(--text-light);margin-bottom:2px;text-transform:uppercase;letter-spacing:0.05em;font-weight:500;}
+.cbox-val{font-size:15px;color:var(--dark);font-weight:600;}
+.appt-form{
+  background:#fff;border-radius:24px;padding:32px;
+  box-shadow:0 20px 60px rgba(13,148,136,0.08);
+  border:1px solid rgba(13,148,136,0.08);
+}
+.form-title{font-family:'DM Serif Display',serif;font-size:24px;color:var(--dark);margin-bottom:22px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:12px;color:var(--text-light);font-weight:500;letter-spacing:0.03em;}
+.form-group input,.form-group select,.form-group textarea{
+  background:var(--bg);border:1.5px solid rgba(13,148,136,0.12);
+  border-radius:10px;color:var(--dark);padding:12px 14px;
+  font-size:14px;font-family:'DM Sans',sans-serif;
+  outline:none;transition:border-color 0.2s;width:100%;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--teal);}
+.form-group textarea{resize:vertical;min-height:90px;}
+.submit-btn{
+  width:100%;background:var(--teal);color:#fff;border:none;
+  padding:15px;border-radius:50px;cursor:pointer;
+  font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;
+  box-shadow:0 6px 20px rgba(13,148,136,0.3);
+  transition:all 0.25s;margin-top:4px;
+}
+.submit-btn:hover{background:var(--teal-dim);transform:translateY(-2px);}
+
+/* CTA BANNER */
+.cta-banner{
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  padding:80px 60px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-banner::before{
+  content:'';position:absolute;top:-50%;left:-20%;
+  width:500px;height:500px;border-radius:50%;
+  background:rgba(255,255,255,0.06);pointer-events:none;
+}
+.cta-banner h2{color:#fff;margin-bottom:14px;font-size:clamp(30px,4vw,48px);}
+.cta-banner p{color:rgba(255,255,255,0.8);font-size:18px;max-width:500px;margin:0 auto 36px;line-height:1.6;}
+.btn-white{
+  background:#fff;color:var(--teal);border:none;
+  padding:16px 36px;border-radius:50px;cursor:pointer;
+  font-size:16px;font-weight:700;font-family:'DM Sans',sans-serif;
+  text-decoration:none;display:inline-block;
+  box-shadow:0 6px 24px rgba(0,0,0,0.12);
+  transition:all 0.25s;
+}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,0.15);}
+
+/* FOOTER */
+footer{background:var(--dark);padding:60px 60px 28px;}
+.footer-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;
+  padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.07);
+  margin-bottom:24px;
+}
+.f-brand{font-family:'DM Serif Display',serif;font-size:22px;color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.f-brand-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;font-size:14px;}
+.f-desc{font-size:14px;color:rgba(255,255,255,0.4);line-height:1.65;max-width:260px;}
+.f-title{font-size:12px;font-weight:600;color:#fff;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:16px;}
+.f-links{list-style:none;}
+.f-links li{margin-bottom:10px;}
+.f-links a{font-size:14px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;}
+.f-links a:hover{color:var(--teal-light);}
+.footer-bottom{
+  max-width:1100px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:rgba(255,255,255,0.25);
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  section{padding:70px 20px;}
+  .hero{padding:100px 20px 60px;}
+  .hero-inner,.about-inner,.why-inner,.appt-inner{grid-template-columns:1fr;gap:40px;}
+  .services-grid{grid-template-columns:1fr;}
+  .conditions-grid{grid-template-columns:repeat(2,1fr);}
+  .testi-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+  .cta-banner,.footer{padding-left:20px;padding-right:20px;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:20px;}
+  .h-stat-div{display:none;}
+  .hero-card{margin-top:0;}
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo-icon">🫁</div>
+    <span class="nav-brand-text">PhysioFit <span>Mysore</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#conditions">Conditions</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#appointment">Contact</a></li>
+  </ul>
+  <a href="#appointment" class="nav-cta">Book Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circles">
+    <div class="hero-circle hero-circle-1"></div>
+    <div class="hero-circle hero-circle-2"></div>
+  </div>
+  <div class="hero-pattern"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><span class="hero-tag-dot"></span> Mysore's Trusted Physiotherapy Clinic</div>
+      <h1>Heal Better.<br>Move <em>Stronger.</em><br>Live Fully.</h1>
+      <p class="hero-sub">Expert physiotherapy care by Dr. Divya Agrawal. Personalized treatment plans designed to restore your movement and eliminate pain.</p>
+      <div class="hero-btns">
+        <a href="#appointment" class="btn-teal">Book Appointment</a>
+        <a href="#services" class="btn-outline-white">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="h-stat-num">500+</div>
+          <div class="h-stat-label">Patients Treated</div>
+        </div>
+        <div class="h-stat-div"></div>
+        <div>
+          <div class="h-stat-num">8+</div>
+          <div class="h-stat-label">Years Experience</div>
+        </div>
+        <div class="h-stat-div"></div>
+        <div>
+          <div class="h-stat-num">98%</div>
+          <div class="h-stat-label">Recovery Rate</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="dr-avatar">👩‍⚕️</div>
+      <div class="dr-name">Dr. Divya Agrawal</div>
+      <div class="dr-title">BPT · MPT (Ortho) · Certified Manual Therapist</div>
+      <div class="dr-divider"></div>
+      <div class="dr-badge"><span class="dr-badge-icon">🏥</span> PhysioFit Mysore Clinic</div>
+      <div class="dr-badge"><span class="dr-badge-icon">🎓</span> Masters in Orthopedic Physiotherapy</div>
+      <div class="dr-badge"><span class="dr-badge-icon">🏆</span> Certified Manual Therapist</div>
+      <div class="dr-badge"><span class="dr-badge-icon">📍</span> Mysore, Karnataka</div>
+      <div class="hero-availability">
+        <div class="avail-dot"></div>
+        <div class="avail-text">Accepting new patients — <strong>Mon to Sat, 9am–7pm</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>🦴 Orthopedic Rehabilitation</span>
+    <span>💪 Sports Injury Recovery</span>
+    <span>🧘 Postural Correction</span>
+    <span>🏃 Back & Neck Pain Relief</span>
+    <span>⚡ Electrotherapy</span>
+    <span>🤲 Manual Therapy</span>
+    <span>🧠 Neurological Rehab</span>
+    <span>🤱 Pre & Post Natal Care</span>
+    <span>🦴 Orthopedic Rehabilitation</span>
+    <span>💪 Sports Injury Recovery</span>
+    <span>🧘 Postural Correction</span>
+    <span>🏃 Back & Neck Pain Relief</span>
+    <span>⚡ Electrotherapy</span>
+    <span>🤲 Manual Therapy</span>
+    <span>🧠 Neurological Rehab</span>
+    <span>🤱 Pre & Post Natal Care</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="about-inner">
+    <div class="about-img">
+      👩‍⚕️
+      <div class="about-exp-badge">
+        <div class="exp-num">8+</div>
+        <div class="exp-label">Years of Excellence</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="tag-sm">About Dr. Divya</div>
+      <h2 style="margin-bottom:20px;">Dedicated to Your <em>Recovery</em></h2>
+      <p>Dr. Divya Agrawal is a highly qualified physiotherapist with a Master's degree in Orthopedic Physiotherapy and over 8 years of clinical experience. She brings evidence-based, hands-on care to every patient.</p>
+      <p>At PhysioFit Mysore, we believe that every patient deserves a personalized approach — not a one-size-fits-all treatment. Dr. Divya takes the time to understand your condition, your lifestyle, and your goals before crafting a tailored recovery plan.</p>
+      <div class="about-highlights">
+        <div class="highlight-item"><span class="hi-icon">🎓</span><span class="hi-text">BPT + MPT (Orthopedics)</span></div>
+        <div class="highlight-item"><span class="hi-icon">🏅</span><span class="hi-text">Certified Manual Therapist</span></div>
+        <div class="highlight-item"><span class="hi-icon">🏥</span><span class="hi-text">500+ Patients Treated</span></div>
+        <div class="highlight-item"><span class="hi-icon">🧪</span><span class="hi-text">Evidence-Based Practice</span></div>
+        <div class="highlight-item"><span class="hi-icon">💬</span><span class="hi-text">Fluent in Kannada, Hindi, English</span></div>
+        <div class="highlight-item"><span class="hi-icon">📍</span><span class="hi-text">Based in Mysore, Karnataka</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services reveal" id="services">
+  <div class="services-header">
+    <div class="tag-sm">What We Offer</div>
+    <h2 style="margin-bottom:12px;">Comprehensive <em>Physiotherapy</em> Services</h2>
+    <p class="section-sub">From acute injuries to chronic conditions, we offer a full spectrum of physiotherapy treatments under one roof.</p>
+  </div>
+  <div class="services-grid">
+    {[
+      ["🦴","Orthopedic Physiotherapy","Treatment for fractures, joint replacements, ligament injuries, and musculoskeletal disorders with targeted rehabilitation."],
+      ["💪","Sports Injury Rehabilitation","Get back to peak performance after sports injuries with our specialized sports physio and strength conditioning programs."],
+      ["🧠","Neurological Rehabilitation","Dedicated care for stroke, Parkinson's, sciatica, and other neurological conditions to restore function and independence."],
+      ["🤲","Manual Therapy","Hands-on techniques including joint mobilization, soft tissue therapy, and myofascial release for immediate pain relief."],
+      ["⚡","Electrotherapy","Advanced modalities including TENS, IFT, ultrasound, and laser therapy to accelerate healing and manage pain."],
+      ["🤱","Women's Health Physio","Specialized pre and post-natal physiotherapy, pelvic floor therapy, and posture correction for women at every stage."],
+      ["🏠","Home Visit Physiotherapy","Can't visit the clinic? Dr. Divya offers home visits in Mysore for patients who require treatment at their convenience."],
+      ["🧘","Postural & Ergonomic Correction","Desk worker? We assess and correct postural imbalances and provide ergonomic guidance to prevent recurring pain."],
+      ["👶","Pediatric Physiotherapy","Gentle, specialized physiotherapy for children with developmental delays, cerebral palsy, and other pediatric conditions."],
+    ].map(([icon, title, desc]) => `
+      <div class="service-card">
+        <div class="service-icon">${icon}</div>
+        <div class="service-title">${title}</div>
+        <p class="service-desc">${desc}</p>
+      </div>
+    `).join("")}
+  </div>
+</section>
+
+<!-- CONDITIONS -->
+<section class="conditions reveal" id="conditions">
+  <div class="conditions-header">
+    <div class="tag-sm">Conditions We Treat</div>
+    <h2 style="margin-bottom:12px;">We Treat a Wide Range of <em>Conditions</em></h2>
+    <p class="section-sub" style="margin-bottom:0;">Hover over any condition to learn more.</p>
+  </div>
+  <div class="conditions-grid">
+    {[
+      ["🦵","Knee Pain"],["🔙","Back Pain"],["🦷","Neck Pain"],["💪","Shoulder Pain"],
+      ["🦶","Heel & Foot Pain"],["🤸","Sports Injuries"],["🧓","Arthritis"],["⚡","Sciatica"],
+      ["🤕","Headaches"],["🦴","Fracture Rehab"],["🧠","Stroke Recovery"],["🤱","Postnatal Pain"],
+      ["💻","Desk Worker Pain"],["🏃","Muscle Strains"],["🩹","Post Surgery Rehab"],["😤","Frozen Shoulder"],
+    ].map(([icon, text]) => `
+      <div class="condition-chip">
+        <span class="chip-icon">${icon}</span>
+        <span class="chip-text">${text}</span>
+      </div>
+    `).join("")}
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="why reveal">
+  <div class="why-inner">
+    <div class="why-visual">
+      <div style="text-align:center;padding:40px;">
+        <div class="why-big-num">98%</div>
+        <div style="font-size:18px;color:var(--text-light);margin-bottom:40px;font-weight:300;">Patient satisfaction rate</div>
+        <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;">
+          <div style="text-align:center;">
+            <div style="font-family:'DM Serif Display',serif;font-size:40px;color:var(--teal);">500+</div>
+            <div style="font-size:13px;color:var(--text-light);">Patients Treated</div>
+          </div>
+          <div style="width:1px;background:rgba(13,148,136,0.15);"></div>
+          <div style="text-align:center;">
+            <div style="font-family:'DM Serif Display',serif;font-size:40px;color:var(--teal);">8+</div>
+            <div style="font-size:13px;color:var(--text-light);">Years Experience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-text">
+      <div class="tag-sm" style="justify-content:flex-start;">Why Choose Us</div>
+      <h2 style="margin-bottom:28px;">Why Patients Choose <em>PhysioFit</em></h2>
+      <div class="why-grid">
+        <div class="why-card"><span class="why-icon">🎯</span><div class="why-title">Personalized Treatment</div><div class="why-desc">Every treatment plan is tailored specifically to your condition and recovery goals.</div></div>
+        <div class="why-card"><span class="why-icon">🔬</span><div class="why-title">Evidence-Based</div><div class="why-desc">All treatments are grounded in the latest research and clinical best practices.</div></div>
+        <div class="why-card"><span class="why-icon">⏰</span><div class="why-title">Flexible Hours</div><div class="why-desc">Morning and evening slots available Mon–Sat to fit your busy schedule.</div></div>
+        <div class="why-card"><span class="why-icon">🏠</span><div class="why-title">Home Visits</div><div class="why-desc">Can't come to us? We come to you — home visit service available in Mysore.</div></div>
+        <div class="why-card"><span class="why-icon">💰</span><div class="why-title">Affordable Care</div><div class="why-desc">Quality physiotherapy at accessible prices with no hidden charges.</div></div>
+        <div class="why-card"><span class="why-icon">📱</span><div class="why-title">Follow-up Support</div><div class="why-desc">We stay connected with regular follow-ups and home exercise guidance.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials reveal" id="testimonials">
+  <div class="testimonials-header">
+    <div class="tag-sm">Patient Stories</div>
+    <h2 style="margin-bottom:12px;color:#fff;">Trusted by <em style="color:var(--teal-light);">Hundreds</em> of Patients</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.5);">Real stories from real patients who've recovered with Dr. Divya.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I had severe back pain for over 2 years. After just 6 sessions with Dr. Divya, I'm back to normal life. Her diagnosis was spot-on and the treatment was incredibly effective."</p>
+      <div class="testi-author">
+        <div class="testi-av">👨</div>
+        <div><div class="testi-name">Rajan Sharma</div><div class="testi-cond">Chronic Lower Back Pain</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Post ACL surgery, I was told recovery would take a year. Dr. Divya's rehabilitation program got me back on the football field in 7 months. Exceptional care!"</p>
+      <div class="testi-author">
+        <div class="testi-av">🧑</div>
+        <div><div class="testi-name">Kiran Nair</div><div class="testi-cond">Post ACL Surgery Rehab</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"During my third trimester I had terrible hip and pelvic pain. Dr. Divya's prenatal physiotherapy was a lifesaver. She's incredibly gentle and knowledgeable."</p>
+      <div class="testi-author">
+        <div class="testi-av">👩</div>
+        <div><div class="testi-name">Preethi Gowda</div><div class="testi-cond">Prenatal Physiotherapy</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="appointment reveal" id="appointment">
+  <div class="appt-inner">
+    <div class="appt-info">
+      <div class="tag-sm" style="justify-content:flex-start;">Get in Touch</div>
+      <h2 style="margin-bottom:16px;">Book Your <em>Appointment</em></h2>
+      <p>Take the first step towards a pain-free life. Fill in the form and Dr. Divya's team will confirm your appointment within 2 hours.</p>
+      <div class="contact-box">
+        <div class="cbox-icon">📞</div>
+        <div><div class="cbox-label">Phone / WhatsApp</div><div class="cbox-val">+91 98765 XXXXX</div></div>
+      </div>
+      <div class="contact-box">
+        <div class="cbox-icon">📍</div>
+        <div><div class="cbox-label">Clinic Address</div><div class="cbox-val">PhysioFit Mysore, Mysore, Karnataka</div></div>
+      </div>
+      <div class="contact-box">
+        <div class="cbox-icon">🕐</div>
+        <div><div class="cbox-label">Clinic Hours</div><div class="cbox-val">Mon–Sat: 9:00 AM – 7:00 PM</div></div>
+      </div>
+      <div class="contact-box">
+        <div class="cbox-icon">✉️</div>
+        <div><div class="cbox-label">Email</div><div class="cbox-val">divya@physiofitmysore.com</div></div>
+      </div>
+    </div>
+    <div class="appt-form">
+      <div class="form-title">Request an Appointment</div>
+      <form onsubmit="handleForm(event)">
+        <div class="form-grid">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Your first name" required/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Your last name"/></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX" required/></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="you@email.com"/></div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Service Required</label>
+          <select>
+            <option>Orthopedic Physiotherapy</option>
+            <option>Sports Injury Rehabilitation</option>
+            <option>Neurological Rehabilitation</option>
+            <option>Manual Therapy</option>
+            <option>Electrotherapy</option>
+            <option>Women's Health Physio</option>
+            <option>Home Visit Physiotherapy</option>
+            <option>Postural Correction</option>
+            <option>Pediatric Physiotherapy</option>
+            <option>Not sure — need assessment</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Preferred Time Slot</label>
+          <select>
+            <option>Morning (9am – 12pm)</option>
+            <option>Afternoon (12pm – 4pm)</option>
+            <option>Evening (4pm – 7pm)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Describe Your Condition</label>
+          <textarea placeholder="Tell us briefly about your pain or condition..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Book My Appointment →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner reveal">
+  <h2>Start Your Recovery <em style="font-style:italic;color:rgba(255,255,255,0.85);">Today</em></h2>
+  <p>Don't let pain hold you back. Book a consultation with Dr. Divya Agrawal and take the first step towards a stronger, pain-free you.</p>
+  <a href="#appointment" class="btn-white">Book Free Consultation</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand"><div class="f-brand-icon">🫁</div>PhysioFit Mysore</div>
+      <p class="f-desc">Expert physiotherapy care by Dr. Divya Agrawal. Restoring movement, eliminating pain, and improving lives in Mysore since 2016.</p>
+    </div>
+    <div>
+      <div class="f-title">Services</div>
+      <ul class="f-links">
+        <li><a href="#services">Orthopedic Physio</a></li>
+        <li><a href="#services">Sports Rehab</a></li>
+        <li><a href="#services">Neurological Rehab</a></li>
+        <li><a href="#services">Manual Therapy</a></li>
+        <li><a href="#services">Women's Health</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-title">Clinic</div>
+      <ul class="f-links">
+        <li><a href="#about">About Dr. Divya</a></li>
+        <li><a href="#conditions">Conditions Treated</a></li>
+        <li><a href="#testimonials">Patient Reviews</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-title">Contact</div>
+      <ul class="f-links">
+        <li><a href="#">+91 98765 XXXXX</a></li>
+        <li><a href="#">divya@physiofitmysore.com</a></li>
+        <li><a href="#">Mysore, Karnataka</a></li>
+        <li><a href="#">Mon–Sat: 9am – 7pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 PhysioFit Mysore · Dr. Divya Agrawal. All Rights Reserved.</span>
+    <span>Made with ❤️ in Mysore</span>
+  </div>
+</footer>
+
+<script>
+// Render service cards
+document.querySelectorAll('.services-grid').forEach(grid => {
+  grid.innerHTML = [
+    ["🦴","Orthopedic Physiotherapy","Treatment for fractures, joint replacements, ligament injuries, and musculoskeletal disorders with targeted rehabilitation."],
+    ["💪","Sports Injury Rehabilitation","Get back to peak performance after sports injuries with our specialized sports physio and strength conditioning programs."],
+    ["🧠","Neurological Rehabilitation","Dedicated care for stroke, Parkinson's, sciatica, and other neurological conditions to restore function and independence."],
+    ["🤲","Manual Therapy","Hands-on techniques including joint mobilization, soft tissue therapy, and myofascial release for immediate pain relief."],
+    ["⚡","Electrotherapy","Advanced modalities including TENS, IFT, ultrasound, and laser therapy to accelerate healing and manage pain."],
+    ["🤱","Women's Health Physio","Specialized pre and post-natal physiotherapy, pelvic floor therapy, and posture correction for women at every stage."],
+    ["🏠","Home Visit Physiotherapy","Can't visit the clinic? Dr. Divya offers home visits in Mysore for patients who require treatment at their convenience."],
+    ["🧘","Postural & Ergonomic Correction","Desk worker? We assess and correct postural imbalances and provide ergonomic guidance to prevent recurring pain."],
+    ["👶","Pediatric Physiotherapy","Gentle, specialized physiotherapy for children with developmental delays, cerebral palsy, and other pediatric conditions."],
+  ].map(([icon,title,desc]) => `<div class="service-card"><div class="service-icon">${icon}</div><div class="service-title">${title}</div><p class="service-desc">${desc}</p></div>`).join('');
+});
+
+document.querySelectorAll('.conditions-grid').forEach(grid => {
+  grid.innerHTML = [
+    ["🦵","Knee Pain"],["🔙","Back Pain"],["🦷","Neck Pain"],["💪","Shoulder Pain"],
+    ["🦶","Heel & Foot Pain"],["🤸","Sports Injuries"],["🧓","Arthritis"],["⚡","Sciatica"],
+    ["🤕","Headaches"],["🦴","Fracture Rehab"],["🧠","Stroke Recovery"],["🤱","Postnatal Pain"],
+    ["💻","Desk Worker Pain"],["🏃","Muscle Strains"],["🩹","Post Surgery Rehab"],["😤","Frozen Shoulder"],
+  ].map(([icon,text]) => `<div class="condition-chip"><span class="chip-icon">${icon}</span><span class="chip-text">${text}</span></div>`).join('');
+});
+
+// Form
+function handleForm(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('.submit-btn');
+  btn.textContent = '✓ Appointment Requested! We\'ll confirm shortly.';
+  btn.style.background = '#059669';
+  setTimeout(()=>{ btn.textContent = 'Book My Appointment →'; btn.style.background = ''; e.target.reset(); }, 4000);
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Stagger cards
+const staggerObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.querySelectorAll('.service-card,.testi-card,.condition-chip,.why-card').forEach((el,i)=>{
+        el.style.opacity='0'; el.style.transform='translateY(16px)';
+        el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+        setTimeout(()=>{ el.style.opacity='1'; el.style.transform='translateY(0)'; }, i*50+100);
+      });
+    }
+  });
+}, {threshold:0.05});
+document.querySelectorAll('.services,.conditions,.testimonials,.why').forEach(s => staggerObs.observe(s));
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow = window.scrollY > 40 ? '0 4px 30px rgba(0,0,0,0.08)' : 'none';
+});
+</script>
+</body>
+</html>
